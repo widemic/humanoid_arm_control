@@ -1,0 +1,225 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="humanoid_arm" xmlns:xacro="http://www.ros.org/wiki/xacro">
+    
+    <!-- Include the ros2_control xacro -->
+    <xacro:include filename="$(find humanoid_arm_control)/urdf/humanoid_arm.ros2_control.xacro" />
+    
+    <link name="base">
+        <visual>
+            <geometry>
+                <box size="0.1 0.1 0.1"/>
+            </geometry>
+            <material name="base_color">
+                <color rgba="0.5 0.5 0.5 1.0"/>
+            </material>
+        </visual>
+        <collision>
+            <geometry>
+                <box size="0.1 0.1 0.1"/>
+            </geometry>
+        </collision>
+        <inertial>
+            <mass value="1.0"/>
+            <inertia ixx="0.01" iyy="0.01" izz="0.01" ixy="0" ixz="0" iyz="0"/>
+        </inertial>
+    </link>
+    
+    <joint name="base_to_Component1" type="fixed">
+        <parent link="base"/>
+        <child link="Component1"/>
+        <origin xyz="0 0 0.05" rpy="0 0 0"/>
+    </joint>
+
+    <!-- Component1 - Shoulder Base -->
+    <link name="Component1">
+        <inertial>
+            <origin xyz="0.2703359860277291 0.0 -0.7280973457693588" rpy="0.0 0.0 0.0" />
+            <mass value="126.08966084390052" />
+            <inertia ixx="11.262433635460141" iyy="11.652098442997499" izz="4.475446063146064" ixy="-1.4621764421463013e-15" iyz="-1.4621764421463013e-15" ixz="1.346237829650164" />
+        </inertial>
+        <visual name="Component1_visual">
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+            <geometry>
+                <mesh filename="package://humanoid_arm_control/meshes/Component1.stl" scale="0.001 0.001 0.001" />
+            </geometry>
+            <material name="arm_material">
+                <color rgba="0.8 0.8 0.9 1.0"/>
+            </material>
+        </visual>
+        <collision name="Component1_collision">
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+            <geometry>
+                <mesh filename="package://humanoid_arm_control/meshes/Component1.stl" scale="0.001 0.001 0.001" />
+            </geometry>
+        </collision>
+    </link>
+
+    <!-- Component3 - Shoulder Roll Joint -->
+    <link name="Component3">
+        <inertial>
+            <origin xyz="-1.0449199248654281e-17 1.0449199248654281e-17 -0.0571871866648332" rpy="0.0 -0.0 0.0" />
+            <mass value="6.832612948630455" />
+            <inertia ixx="0.011489119293041306" iyy="0.01582840809042707" izz="0.009455031569235044" ixy="1.1423253454267979e-17" iyz="1.3051981883846195e-17" ixz="-1.8763608610980185e-17" />
+        </inertial>
+        <visual name="Component3_visual">
+            <origin xyz="0.0 0.0 0.0" rpy="-3.141592653589793 -1.5707963267948966 0" />
+            <geometry>
+                <mesh filename="package://humanoid_arm_control/meshes/Component3.stl" scale="0.001 0.001 0.001" />
+            </geometry>
+            <material name="arm_material">
+                <color rgba="0.8 0.8 0.9 1.0"/>
+            </material>
+        </visual>
+        <collision name="Component3_collision">
+            <origin xyz="0.0 0.0 0.0" rpy="-3.141592653589793 -1.5707963267948966 0" />
+            <geometry>
+                <mesh filename="package://humanoid_arm_control/meshes/Component3.stl" scale="0.001 0.001 0.001" />
+            </geometry>
+        </collision>
+    </link>
+
+    <!-- Component4 - Shoulder Pitch Joint -->
+    <link name="Component4">
+        <inertial>
+            <origin xyz="-2.270447829744171e-11 -0.08711272094427523 -0.0300000000068996" rpy="0.0 -0.0 0.0" />
+            <mass value="6.2330847791416195" />
+            <inertia ixx="0.03053573372024377" iyy="0.008298080986909668" izz="0.0300352979957786" ixy="1.2328124632254855e-11" iyz="3.7463294544799205e-12" ixz="1.2901611658649842e-12" />
+        </inertial>
+        <visual name="Component4_visual">
+            <origin xyz="0.07 0.0 -0.03" rpy="-1.5707963267948966 -0.0 0.0" />
+            <geometry>
+                <mesh filename="package://humanoid_arm_control/meshes/Component4.stl" scale="0.001 0.001 0.001" />
+            </geometry>
+            <material name="arm_material">
+                <color rgba="0.8 0.8 0.9 1.0"/>
+            </material>
+        </visual>
+        <collision name="Component4_collision">
+            <origin xyz="0.07 0.0 -0.03" rpy="-1.5707963267948966 -0.0 0.0" />
+            <geometry>
+                <mesh filename="package://humanoid_arm_control/meshes/Component4.stl" scale="0.001 0.001 0.001" />
+            </geometry>
+        </collision>
+    </link>
+
+    <!-- Component5 - Shoulder Yaw Joint -->
+    <link name="Component5">
+        <inertial>
+            <origin xyz="0.003420378774939339 0.0 0.0972076037887738" rpy="0.0 -0.0 0.0" />
+            <mass value="7.377795300611592" />
+            <inertia ixx="0.02945153155364255" iyy="0.029436671237528023" izz="0.005780197257709729" ixy="1.4279066817834973e-18" iyz="1.1423253454267979e-17" ixz="-0.0022880132793135777" />
+        </inertial>
+        <visual name="Component5_visual">
+            <origin xyz="0.07 0.0 -0.18" rpy="3.141592653589793 -0.0 0.0" />
+            <geometry>
+                <mesh filename="package://humanoid_arm_control/meshes/Component5.stl" scale="0.001 0.001 0.001" />
+            </geometry>
+            <material name="arm_material">
+                <color rgba="0.8 0.8 0.9 1.0"/>
+            </material>
+        </visual>
+        <collision name="Component5_collision">
+            <origin xyz="0.07 0.0 -0.18" rpy="3.141592653589793 -0.0 0.0" />
+            <geometry>
+                <mesh filename="package://humanoid_arm_control/meshes/Component5.stl" scale="0.001 0.001 0.001" />
+            </geometry>
+        </collision>
+    </link>
+
+    <!-- Component6 - End Effector -->
+    <link name="Component6">
+        <inertial>
+            <origin xyz="-0.14408843954713155 6.304983324050988e-17 0.0022285116882618627" rpy="0.0 -0.0 0.0" />
+            <mass value="11.323635673520375" />
+            <inertia ixx="0.008966946148495233" iyy="0.09004425329539334" izz="0.09002903701904907" ixy="-1.4910483919249507e-18" iyz="5.874773410401347e-18" ixz="-0.003582461466861697" />
+        </inertial>
+        <visual name="Component6_visual">
+            <origin xyz="0.37 0.0 -0.07" rpy="-0.0 1.5707963267948966 0" />
+            <geometry>
+                <mesh filename="package://humanoid_arm_control/meshes/Component6.stl" scale="0.001 0.001 0.001" />
+            </geometry>
+            <material name="arm_material">
+                <color rgba="0.8 0.8 0.9 1.0"/>
+            </material>
+        </visual>
+        <collision name="Component6_collision">
+            <origin xyz="0.37 0.0 -0.07" rpy="-0.0 1.5707963267948966 0" />
+            <geometry>
+                <mesh filename="package://humanoid_arm_control/meshes/Component6.stl" scale="0.001 0.001 0.001" />
+            </geometry>
+        </collision>
+    </link>
+
+    <!-- End-effector frame -->
+    <link name="end_effector">
+        <visual>
+            <geometry>
+                <sphere radius="0.02"/>
+            </geometry>
+            <material name="end_effector_material">
+                <color rgba="1.0 0.0 0.0 1.0"/>
+            </material>
+        </visual>
+    </link>
+
+    <!-- Joints with realistic limits -->
+    <!-- Shoulder Roll Joint -->
+    <joint name="shoulder_roll" type="revolute">
+        <origin xyz="0.0 0.0 0.0" rpy="-3.141592653589793 -1.5707963267948966 0" />
+        <parent link="Component1" />
+        <child link="Component3" />
+        <axis xyz="0.0 0.0 1.0" />
+        <limit lower="-3.141593" upper="1.570796" effort="500.0" velocity="5.0" />
+        <dynamics damping="0.1"/>
+    </joint>
+
+    <!-- Shoulder Pitch Joint -->
+    <joint name="shoulder_pitch" type="revolute">
+        <origin xyz="0.0 0.03 -0.07" rpy="-1.5707963267948966 -1.5707963267948966 0" />
+        <parent link="Component3" />
+        <child link="Component4" />
+        <axis xyz="0.0 0.0 1.0" />
+        <limit lower="-3.141593" upper="0.0" effort="500.0" velocity="5.0" />
+        <dynamics damping="0.1"/>
+    </joint>
+
+    <!-- Shoulder Yaw Joint -->
+    <joint name="shoulder_yaw" type="revolute">
+        <origin xyz="0.0 -0.18 -0.03" rpy="1.5707963267948966 -0.0 0.0" />
+        <parent link="Component4" />
+        <child link="Component5" />
+        <axis xyz="0.0 0.0 1.0" />
+        <limit lower="-1.22173" upper="0.349066" effort="500.0" velocity="5.0" />
+        <dynamics damping="0.1"/>
+    </joint>
+
+    <!-- Elbow Pitch Joint -->
+    <joint name="elbow_pitch" type="revolute">
+        <origin xyz="0.0 0.0 0.19" rpy="-3.141592653589793 1.5707963267948966 0" />
+        <parent link="Component5" />
+        <child link="Component6" />
+        <axis xyz="0.0 0.0 1.0" />
+        <limit lower="0.0" upper="1.570796" effort="500.0" velocity="5.0" />
+        <dynamics damping="0.1"/>
+    </joint>
+
+    <!-- End-effector joint -->
+    <joint name="end_effector_joint" type="fixed">
+        <origin xyz="-0.3 0.0 0.0" rpy="0.0 0.0 0.0" />
+        <parent link="Component6" />
+        <child link="end_effector" />
+    </joint>
+
+    <!-- Include ros2_control -->
+    <xacro:humanoid_arm_ros2_control name="HumanoidArmSystem" prefix="" use_gazebo="true"/>
+
+    <!-- Gazebo ros2_control plugin -->
+    <gazebo>
+        <plugin filename="libgz_ros2_control-system.so" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+            <robot_param>robot_description</robot_param>
+            <robot_param_node>robot_state_publisher</robot_param_node>
+            <parameters>$(find humanoid_arm_control)/config/humanoid_arm_controllers.yaml</parameters>
+        </plugin>
+    </gazebo>
+
+</robot>

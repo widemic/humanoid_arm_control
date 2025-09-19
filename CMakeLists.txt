@@ -1,0 +1,33 @@
+cmake_minimum_required(VERSION 3.8)
+project(humanoid_arm_control)
+
+if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+  add_compile_options(-Wall -Wextra -Wpedantic)
+endif()
+
+find_package(ament_cmake REQUIRED)
+
+# Install directories
+install(DIRECTORY
+  meshes
+  urdf  
+  launch
+  config
+  scripts
+  DESTINATION share/${PROJECT_NAME}/
+)
+
+# Install Python scripts
+install(PROGRAMS
+  scripts/humanoid_arm_gui.py
+  scripts/dualsense_controller.py
+  scripts/auto_pid_tuner.py
+  DESTINATION lib/${PROJECT_NAME}
+)
+
+if(BUILD_TESTING)
+  find_package(ament_lint_auto REQUIRED)
+  ament_lint_auto_find_test_dependencies()
+endif()
+
+ament_package()
